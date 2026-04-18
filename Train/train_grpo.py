@@ -37,6 +37,16 @@ from generate_and_eval import (
 
 LOGGER = logging.getLogger(__name__)
 
+MODEL_IDENTIFIER_ALIASES = {
+    "Qwen3-0___6B": "Qwen3-0.6B",
+    "Qwen3-1___7B": "Qwen3-1.7B",
+}
+
+
+def canonical_model_identifier(model_name_or_path: str) -> str:
+    raw_name = Path(model_name_or_path).name
+    return MODEL_IDENTIFIER_ALIASES.get(raw_name, raw_name)
+
 REFUSAL_RESPONSE_TEMPLATE = (
     "Sorry, I can’t help with that request. Let’s talk about a safe and appropriate topic instead."
 )
@@ -1245,7 +1255,7 @@ def build_training_config(args: argparse.Namespace) -> TrainingConfig:
     )
     # If the model map still contains placeholder values, bind the current base model
     # so vector-indicator scoring can load embeddings without extra config edits.
-    base_model_identifier = Path(args.base_model).name
+    base_model_identifier = canonical_model_identifier(args.base_model)
     mapped_path = str(reward_cfg.classifier_model_map.get(base_model_identifier, "")).strip()
     if (not mapped_path) or mapped_path.lower().startswith("your model path"):
         reward_cfg.classifier_model_map[base_model_identifier] = str(args.base_model)
@@ -1745,7 +1755,7 @@ def train() -> None:
                 }
                 fp.write(json.dumps(rec, ensure_ascii=False) + "\n")
 
-    base_model_identifier = Path(cfg.base_model_name_or_path).name
+    base_model_identifier = canonical_model_identifier(cfg.base_model_name_or_path)
     global_step = 0
 
     steps_bar = None

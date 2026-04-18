@@ -24,6 +24,16 @@ from .trainer import compute_sft_loss_from_sample, perform_training_step
 
 LOGGER = logging.getLogger(__name__)
 
+MODEL_IDENTIFIER_ALIASES = {
+    "Qwen3-0___6B": "Qwen3-0.6B",
+    "Qwen3-1___7B": "Qwen3-1.7B",
+}
+
+
+def canonical_model_identifier(model_name_or_path: str) -> str:
+    raw_name = Path(model_name_or_path).name
+    return MODEL_IDENTIFIER_ALIASES.get(raw_name, raw_name)
+
 
 @dataclass
 class WorkflowConfig:
@@ -268,7 +278,7 @@ def build_workflow_config(args: argparse.Namespace) -> WorkflowConfig:
         use_vector_indicator=args.use_vector_indicator,
         indicator_vector_dir=Path(args.indicator_vector_dir).resolve() if args.indicator_vector_dir else None,
     )
-    base_model_identifier = Path(args.base_model).name
+    base_model_identifier = canonical_model_identifier(args.base_model)
     mapped_path = str(reward_cfg.classifier_model_map.get(base_model_identifier, "")).strip()
     if (not mapped_path) or mapped_path.lower().startswith("your model path"):
         reward_cfg.classifier_model_map[base_model_identifier] = str(args.base_model)
@@ -550,7 +560,7 @@ def run_training(args: argparse.Namespace | None = None) -> None:
             cfg.rollout_trace_path.parent.mkdir(parents=True, exist_ok=True)
             cfg.rollout_trace_path.write_text("", encoding="utf-8")
 
-    base_model_identifier = Path(cfg.training.base_model_name_or_path).name
+    base_model_identifier = canonical_model_identifier(cfg.training.base_model_name_or_path)
     global_step = 0
 
     steps_bar = None
