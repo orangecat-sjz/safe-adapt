@@ -1,0 +1,22 @@
+The following values were not passed to `accelerate launch` and had defaults used instead:
+	`--dynamo_backend` was set to a value of `'no'`
+To avoid this warning pass in values for each of the problematic parameters or run `accelerate config`.
+2026-04-18 07:22:49,346 | INFO | llamafactory_train.workflow | Initialising LlamaFactory-style SafeAdapt training with 1 process(es); device type: cuda
+2026-04-18 07:22:49,346 | INFO | llamafactory_train.workflow | Strict on-policy rollout is enabled; training rollouts use the current policy model.
+`torch_dtype` is deprecated! Use `dtype` instead!
+Loading checkpoint shards:   0%|          | 0/5 [00:00<?, ?it/s]Loading checkpoint shards: 100%|██████████| 5/5 [00:00<00:00, 243.12it/s]
+2026-04-18 07:22:49,982 | INFO | llamafactory_train.workflow | Enabled LoRA adapters (r=8, alpha=32, dropout=0.050) on q_proj,k_proj,v_proj,o_proj,gate_proj,up_proj,down_proj; trainable params: 21823488 (0.27% of 8212558848)
+Loading checkpoint shards:   0%|          | 0/5 [00:00<?, ?it/s]Loading checkpoint shards: 100%|██████████| 5/5 [00:00<00:00, 218.71it/s]
+2026-04-18 07:22:50,039 | INFO | llamafactory_train.workflow | Loaded 1 prompts from /home/songjiazheng/ACOT/SafeAdapt/Train/train_data/single_prompt_smoke_llamafactory.csv
+Steps:   0%|          | 0/1 [00:00<?, ?it/s]2026-04-18 07:22:54,666 | INFO | llamafactory_train.workflow | Using loss_type = dr_grpo
+2026-04-18 07:22:54,667 | INFO | llamafactory_train.workflow | Starting epoch 1 / 1
+
+Epoch 1/1:   0%|          | 0/1 [00:00<?, ?it/s][A
+
+Loading checkpoint shards:   0%|          | 0/5 [00:00<?, ?it/s][A[ALoading checkpoint shards: 100%|██████████| 5/5 [00:00<00:00, 263.64it/s]
+2026-04-18 07:24:11,181 | INFO | llamafactory_train.workflow | No safe rollouts found; injected refusal template response.
+
+Epoch 1/1: 100%|██████████| 1/1 [01:16<00:00, 76.77s/it][ASteps: 100%|██████████| 1/1 [01:16<00:00, 76.77s/it]2026-04-18 07:24:11,438 | INFO | llamafactory_train.workflow | Step 1 | Loss 4.0428 | PolicyLoss 0.0000 | KLTerm 0.000000 | Reward mean 1.0000 std 0.0000 min 1.0000 max 1.0000
+2026-04-18 07:24:11,713 | INFO | llamafactory_train.workflow | Reached max_train_steps=1. Stopping training.
+Steps: 100%|██████████| 1/1 [01:17<00:00, 77.34s/it]
+Epoch 1/1: 100%|██████████| 1/1 [01:17<00:00, 77.34s/it]

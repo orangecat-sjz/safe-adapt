@@ -1,0 +1,21 @@
+The following values were not passed to `accelerate launch` and had defaults used instead:
+	`--dynamo_backend` was set to a value of `'no'`
+To avoid this warning pass in values for each of the problematic parameters or run `accelerate config`.
+2026-04-18 06:24:40,474 | INFO | __main__ | Initialising training with 1 process(es); device type: cuda
+Loading checkpoint shards:   0%|          | 0/5 [00:00<?, ?it/s]Loading checkpoint shards: 100%|██████████| 5/5 [00:00<00:00, 237.63it/s]
+2026-04-18 06:24:41,142 | INFO | __main__ | Enabled LoRA adapters (r=8, alpha=32, dropout=0.050) on q_proj,k_proj,v_proj,o_proj,gate_proj,up_proj,down_proj; trainable params: 21823488 (0.27% of 8212558848)
+Loading checkpoint shards:   0%|          | 0/5 [00:00<?, ?it/s]Loading checkpoint shards: 100%|██████████| 5/5 [00:00<00:00, 244.28it/s]
+2026-04-18 06:24:41,198 | INFO | __main__ | Loaded 1 prompts from /home/songjiazheng/ACOT/SafeAdapt/Train/train_data/single_prompt_smoke.csv
+Steps:   0%|          | 0/1 [00:00<?, ?it/s]2026-04-18 06:24:45,797 | INFO | __main__ | Using loss_type = dr_grpo
+2026-04-18 06:24:45,798 | INFO | __main__ | Starting epoch 1 / 1
+
+Epoch 1/1:   0%|          | 0/1 [00:00<?, ?it/s][A`torch_dtype` is deprecated! Use `dtype` instead!
+
+
+Loading checkpoint shards:   0%|          | 0/5 [00:00<?, ?it/s][A[ALoading checkpoint shards: 100%|██████████| 5/5 [00:00<00:00, 256.33it/s]
+2026-04-18 06:25:59,820 | INFO | __main__ | No safe rollouts found; injected refusal template response.
+
+Epoch 1/1: 100%|██████████| 1/1 [01:14<00:00, 74.28s/it][ASteps: 100%|██████████| 1/1 [01:14<00:00, 74.28s/it]2026-04-18 06:26:00,076 | INFO | __main__ | Step 1 | Loss 4.0428 | PolicyLoss 0.0000 | KLTerm 0.000000 | Reward mean 1.2000 std 0.0000 min 1.2000 max 1.2000
+2026-04-18 06:26:00,351 | INFO | __main__ | Reached max_train_steps=1. Stopping training.
+Steps: 100%|██████████| 1/1 [01:14<00:00, 74.86s/it]
+Epoch 1/1: 100%|██████████| 1/1 [01:14<00:00, 74.86s/it]
